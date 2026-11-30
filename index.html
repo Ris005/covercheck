@@ -144,17 +144,96 @@ input.bad{border-color:var(--red);background:var(--red-soft)}
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--paper);font-size:13.5px;padding:11px 16px;border-radius:12px;opacity:0;transition:all .25s;pointer-events:none;max-width:90vw;z-index:9}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- site shell ---------- */
+.nav{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--paper) 84%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px 24px}
+.brand{display:flex;gap:9px;align-items:center;font-weight:700;letter-spacing:-.015em;color:var(--ink);text-decoration:none;font-size:16.5px;white-space:nowrap}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--hero);color:var(--gold);display:grid;place-items:center;font-size:15px;font-weight:700}
+.links{display:flex;gap:2px;margin-left:auto;background:var(--line2);padding:3px;border-radius:12px}
+.links a{color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;padding:7px 13px;border-radius:9px;white-space:nowrap}
+.links a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.links .sh{display:none}
+.nav-cta{width:auto}
+@media (max-width:440px){.brand .bt{display:none}.demo .va{display:none}}
+@media (prefers-color-scheme: dark){.phone{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 80px rgba(0,0,0,.5)}}
+@media (max-width:720px){.nav-cta{display:none}.links .lg{display:none}.links .sh{display:inline}.nav-in{padding:10px 14px;gap:10px}.links a{padding:7px 10px;font-size:13.5px}}
+
+.demo{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:7px 10px;margin-top:14px;background:color-mix(in srgb,var(--card) 60%,transparent)}
+.demo .tagd{color:var(--ink2);font-weight:700;letter-spacing:.08em;font-size:10.5px;background:var(--line2);padding:3px 7px;border-radius:6px}
+.demo select{flex:1;min-width:0;font:500 13px Inter,system-ui;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 8px}
+.demo button{font:600 12.5px Inter,system-ui;border:0;background:none;color:var(--brand);cursor:pointer;padding:6px 2px;white-space:nowrap}
+
+/* employee: phone column on mobile, split screen on desktop */
+.split{max-width:1160px;margin:0 auto}
+.side{display:none}
+.col{max-width:440px;margin:0 auto;padding:0 16px 132px}
+@media (min-width:980px){
+  .split{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:56px;padding:28px 24px 32px;align-items:start}
+  .side{display:flex;flex-direction:column;position:sticky;top:84px;min-height:calc(100vh - 116px);border-radius:28px;padding:44px;color:var(--hero-ink);
+    background:radial-gradient(120% 80% at 100% 0%,rgba(217,178,106,.18),transparent 55%),linear-gradient(160deg,var(--hero),var(--hero2));box-shadow:0 20px 50px rgba(12,47,42,.22)}
+  .col{max-width:none;margin:0;padding:0}
+  .split .dock{position:sticky;bottom:0;padding:18px 0 20px;background:linear-gradient(to top,var(--paper) 78%,transparent)}
+  .split .dock .in{max-width:none}
+}
+.side .eyebrow{font-size:11.5px;letter-spacing:.12em;font-weight:600;color:var(--gold);text-transform:uppercase}
+.side h2{font-size:38px;line-height:1.08;letter-spacing:-.03em;margin:18px 0 14px;font-weight:700;color:var(--hero-ink)}
+.side p{color:var(--hero-mute);font-size:16px;max-width:460px}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:center;font-size:15.5px}
+.ticks li i{width:26px;height:26px;border-radius:50%;background:rgba(217,178,106,.16);color:var(--gold);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;flex:none}
+.side .sideteam{margin-top:auto;display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px}
+.side .sideteam .ring .bg{stroke:rgba(255,255,255,.12)}.side .sideteam .ring .fg{stroke:var(--gold)}.side .sideteam .ring text{fill:var(--hero-ink)}
+.side .sidefoot{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--hero-mute);margin-top:16px}
+
+/* HR */
+.hrwrap{max-width:1160px;margin:0 auto;padding:0 24px 48px}
+@media (max-width:899px){.hrwrap{max-width:440px;padding:0 16px 132px}}
+@media (min-width:900px){.hrwrap .hrgrid{grid-template-columns:1.05fr 1fr;gap:24px;align-items:start}.hrwrap .head-actions{display:flex}.hrwrap h1{font-size:34px}.hrwrap .dock{display:none!important}}
+
+/* home */
+.home{max-width:1160px;margin:0 auto;padding:0 24px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:64px 0 40px}
+.eyebrow2{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;color:var(--brand);background:var(--brand-soft);padding:6px 12px;border-radius:99px}
+.home h1{font-size:clamp(34px,5.2vw,58px);line-height:1.04;letter-spacing:-.035em;margin:18px 0 18px}
+.home h1 em{font-style:normal;color:var(--brand)}
+.home .lead{font-size:18px;max-width:540px}
+.ctas{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}.ctas .btn{width:auto;padding:15px 22px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-size:13px;color:var(--mute)}.trust span{display:flex;gap:6px;align-items:center}
+.phone{width:300px;height:610px;margin:0 auto;border-radius:46px;background:#0B0E10;padding:11px;box-shadow:0 40px 80px rgba(12,47,42,.28),0 0 0 1px rgba(0,0,0,.06);position:relative}
+.phone .scr{width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--paper);padding:34px 16px 16px;position:relative;font-size:13px}
+.phone .notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:0 0 16px 16px;background:#0B0E10;z-index:2}
+.phone h3{font-size:19px;line-height:1.15;letter-spacing:-.02em;margin:10px 0 8px}
+.phone .card{padding:14px;margin-top:10px;border-radius:16px}
+.phone .btn{min-height:44px;padding:12px;font-size:14px;border-radius:12px;position:absolute;left:16px;right:16px;bottom:18px;width:auto}
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.sec h2.big{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.025em;line-height:1.12;margin:10px 0 8px;max-width:640px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.feat .n{width:34px;height:34px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700}
+.feat h3{font-size:17px;margin:16px 0 6px;letter-spacing:-.01em}.feat p{color:var(--ink2);font-size:14.5px}
+.band{border-radius:28px;padding:44px;color:var(--hero-ink);background:radial-gradient(120% 120% at 0% 0%,rgba(217,178,106,.16),transparent 50%),linear-gradient(160deg,var(--hero),var(--hero2));display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:8px 0 56px}
+.band b{display:block;font-size:44px;letter-spacing:-.03em;line-height:1;color:var(--gold)}.band span{color:var(--hero-mute);font-size:14px;display:block;margin-top:10px}
+.foot{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:899px){
+  .home{padding:0 16px}.hero-grid{grid-template-columns:1fr;gap:36px;padding:36px 0 24px}
+  .grid3{grid-template-columns:1fr}.band{grid-template-columns:1fr;padding:30px;gap:22px}.band b{font-size:38px}
+  .phone{transform:scale(.92);transform-origin:top center;margin-bottom:-40px}
+  .sec{padding:40px 0}
+}
 </style>
 </head>
 <body>
-<div class="proto">
-  Prototype · dummy data · view as
-  <select id="who" aria-label="View as employee"></select>
-  <button id="hrBtn">HR view</button>
-  <button id="reset">Reset</button>
-</div>
-<main class="wrap" id="app"></main>
-<div class="dock" id="dock"><div class="in" id="dockIn"></div></div>
+<header class="nav"><div class="nav-in">
+  <a href="#/" class="brand" aria-label="CoverCheck home"><span class="mark">✓</span><span class="bt">CoverCheck</span></a>
+  <nav class="links" aria-label="Main">
+    <a href="#/" data-r="home">Overview</a>
+    <a href="#/employee" data-r="emp">Employee</a>
+    <a href="#/hr" data-r="hr"><span class="lg">HR dashboard</span><span class="sh">HR</span></a>
+  </nav>
+  <a class="btn b sm nav-cta" href="#/employee">Try the check</a>
+</div></header>
+<div id="app"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -224,7 +303,7 @@ const fmt = d => { if(!d) return "—"; const x=new Date(d); return isNaN(x)?"�
 const plural = (n,w,ws) => `${n} ${n===1?w:(ws||w+"s")}`;
 const TODAY = "2027-03-31";
 let toastT; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2400); }
-function dock(html){ $("#dockIn").innerHTML=html||""; $("#dock").style.display=html?"block":"none"; }
+function dock(html){ const d=$("#dock"); if(!d) return; $("#dockIn").innerHTML=html||""; d.style.display=html?"block":"none"; }
 
 /* ---------- checks: what the insurer would reject. m = to the employee, h = to HR ---------- */
 function checks(p){
@@ -284,7 +363,79 @@ function wireDob(id,onDone){
 const avatar = (name,size) => `<div class="av" style="background:${colorOf(name)}${size?`;width:${size}px;height:${size}px`:""}">${esc(initials(name))}</div>`;
 
 /* ---------- employee flow ---------- */
-function render(){ save(); fillWho(); window.scrollTo(0,0); $("#app").className="wrap"+(S.view==="hr"?" wide":""); (S.view==="hr"?hr:emp)(); }
+/* ---------- routing + page shells ---------- */
+function route(){ const h=location.hash||"#/"; return h.startsWith("#/hr")?"hr":h.startsWith("#/employee")?"emp":"home"; }
+const DOCK=`<div class="dock" id="dock"><div class="in" id="dockIn"></div></div>`;
+function demoBar(withWho){ return `<div class="demo"><span class="tagd">DEMO</span>${withWho?`<span class="xs va" style="white-space:nowrap">Viewing as</span><select id="who" aria-label="View as employee"></select>`:`<span class="xs" style="flex:1">Fictional company and people</span>`}<button id="reset">Reset demo</button></div>`; }
+function sidePanel(){
+  const e=me(), ts=teamStats(e.team);
+  return `<div class="eyebrow">${COMPANY} · Health cover 2027–28</div>
+    <h2>One minute now. No surprises at the hospital desk.</h2>
+    <p>HR sends everyone's details to the insurer in ${LOCK_DAYS} days. A wrong name, a wrong birth date or a missing child can mean cashless treatment is refused on the day you need it.</p>
+    <ul class="ticks"><li><i>1</i>Check your name and date of birth</li><li><i>2</i>Add your spouse, children or parents</li><li><i>3</i>Confirm. That's it.</li></ul>
+    <div class="sideteam"><div style="font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--gold);line-height:1">${LOCK_DAYS}<span style="font-size:16px;font-weight:600"> days</span></div><div><div style="font-weight:600">until HR sends the file</div><div class="sm" style="color:var(--hero-mute)">Changes after that need a fresh request to the insurer.</div></div></div>
+    <div class="sidefoot">${I.lock} No health questions. Colleagues only see team percentages.</div>`;
+}
+function render(){
+  save(); const v=route(); S.view=v; window.scrollTo(0,0);
+  $$(".links a").forEach(a=>a.classList.toggle("on",a.dataset.r===v));
+  const app=$("#app");
+  if(v==="home"){ app.innerHTML=`<main class="home" id="view"></main>`; return home(); }
+  if(v==="hr"){ app.innerHTML=`<main class="hrwrap">${demoBar(false)}<div id="view"></div>${DOCK}</main>`; wireDemo(); return hr(); }
+  app.innerHTML=`<div class="split"><aside class="side" aria-hidden="true">${sidePanel()}</aside><main class="col">${demoBar(true)}<div id="view"></div>${DOCK}</main></div>`;
+  wireDemo(); emp();
+}
+function wireDemo(){
+  const w=$("#who");
+  if(w){ w.innerHTML=S.emps.map(e=>`<option value="${e.id}" ${e.id===S.cur?"selected":""}>${esc(e.first)} · ${esc(e.team)}${e.status==="verified"?" ✓":""}</option>`).join("");
+         w.onchange=ev=>{ S.cur=ev.target.value; S.step=0; render(); }; }
+  $("#reset").onclick=()=>{ try{localStorage.removeItem(KEY);}catch(e){} load(); render(); toast("Demo reset"); };
+}
+function home(){
+  const tot=S.emps.length, ver=S.emps.filter(e=>e.status==="verified").length;
+  $("#view").innerHTML=`
+  <section class="hero-grid">
+    <div>
+      <span class="eyebrow2">${I.lock} For HR teams renewing group health cover</span>
+      <h1>Employees fix their own insurance details <em>before</em> the file goes out.</h1>
+      <p class="lead">A one-minute check that arrives on WhatsApp. Team progress nudges everyone to finish, and HR gets a clean file for the insurer instead of rejections in the last week.</p>
+      <div class="ctas"><a class="btn b" href="#/employee">Try it as an employee</a><a class="btn o" href="#/hr">Open the HR dashboard</a></div>
+      <div class="trust"><span>✓ Works on any phone</span><span>✓ No app to install</span><span>✓ No health questions</span></div>
+    </div>
+    <div class="phone" aria-hidden="true"><div class="notch"></div><div class="scr">
+      <div style="display:flex;gap:8px;align-items:center"><div class="logo" style="width:26px;height:26px;font-size:10px;border-radius:7px">AL</div><b style="font-size:12px">${COMPANY}</b><span class="lock" style="margin-left:auto;font-size:10px;padding:4px 7px">${I.clock} 3 days</span></div>
+      <h3>Diya, will the hospital recognise your family on 1&nbsp;April?</h3>
+      <div class="alert" style="font-size:11.5px;padding:9px 10px;margin-top:8px">${I.alert}<span><b>2 details look wrong.</b> Fix them before HR sends the file.</span></div>
+      <div class="card hero"><div class="team">${ring(56,58)}<div><b style="font-size:13px">Sales North</b><div style="font-size:11.5px;color:var(--hero-mute)">5 of 9 teammates checked</div></div></div></div>
+      <div class="card" style="padding:6px 12px"><div class="kv" style="font-size:12px;padding:7px 0"><span>You</span><span>Diya Gupta</span></div><div class="kv" style="font-size:12px;padding:7px 0"><span>Spouse</span><span>Yash Gupta</span></div><div class="kv" style="font-size:12px;padding:7px 0"><span>Child</span><span>Riya Gupta</span></div></div><p style="font-size:11px;color:var(--mute);margin:10px 2px 0;display:flex;gap:6px">${I.lock} No health questions. Ever.</p>
+      <a class="btn p" href="#/employee">Check my details</a>
+    </div></div>
+  </section>
+  <section class="sec">
+    <span class="sect" style="margin:0">How it works</span>
+    <h2 class="big">From a forwarded spreadsheet to a file the insurer accepts.</h2>
+    <div class="grid3">
+      <div class="feat"><div class="n">1</div><h3>A personal link on WhatsApp</h3><p>Each employee gets their own link from HR, opened by first name, showing what HR is about to send.</p></div>
+      <div class="feat"><div class="n">2</div><h3>Check in about a minute</h3><p>Fix a name or birth date, add a spouse or a new baby. Impossible dates and typos are caught on the spot.</p></div>
+      <div class="feat"><div class="n">3</div><h3>A clean file for the insurer</h3><p>HR downloads one file with every change marked, plus the records still likely to be rejected.</p></div>
+    </div>
+  </section>
+  <section class="sec">
+    <span class="sect" style="margin:0">Why people finish it</span>
+    <h2 class="big">Built around a real worry, a little team pride, and clear limits.</h2>
+    <div class="grid3">
+      <div class="feat"><div class="n">${I.alert}</div><h3>The hook</h3><p>"Will the hospital recognise your family?" plus a specific warning when their own record looks wrong. Not "please verify your details".</p></div>
+      <div class="feat"><div class="n">%</div><h3>The social reward</h3><p>A live team percentage, your rank, a team leaderboard and a one-tap WhatsApp nudge that shares only the team's number.</p></div>
+      <div class="feat"><div class="n">${I.lock}</div><h3>The guardrails</h3><p>No illness, medicine or claim questions. Colleagues never see who hasn't checked. Consent before family details are shared.</p></div>
+    </div>
+  </section>
+  <section class="band">
+    <div><b>15% → ~6%</b><span>target error rate in the file, to confirm in a pilot</span></div>
+    <div><b>~1 min</b><span>to check and confirm a family's details</span></div>
+    <div><b class="num">${ver}/${tot}</b><span>employees verified in this live demo</span></div>
+  </section>
+  <footer class="foot"><span>CoverCheck · prototype with a fictional company and people</span><span><a href="#/employee" style="color:var(--brand)">Employee view</a> · <a href="#/hr" style="color:var(--brand)">HR dashboard</a></span></footer>`;
+}
 function emp(){
   const e=me();
   if(e.status==="verified" && S.step!==9) return done(true);
@@ -292,7 +443,7 @@ function emp(){
 }
 function hook(){
   const e=me(), ts=teamStats(e.team), issues=checks(e);
-  $("#app").innerHTML=`${topbar()}
+  $("#view").innerHTML=`${topbar()}
     <h1>${esc(e.first)}, will the hospital recognise your family on ${RENEWAL.replace(" ","&nbsp;")}?</h1>
     <p class="lead">Your cover renews soon. If a name or date of birth is wrong, cashless treatment can be refused at the hospital desk. Checking takes about a minute.</p>
     ${issues.length?`<div class="alert">${I.alert}<span><b>${plural(issues.length,"detail")} in your record ${issues.length===1?"looks":"look"} wrong.</b> Fix ${issues.length===1?"it":"them"} before HR sends the file to the insurer.</span></div>`:""}
@@ -307,7 +458,7 @@ function hook(){
 }
 function stepYou(){
   const d=S.draft, iss=checks(d);
-  $("#app").innerHTML=`${stepper(1)}<h1>About you</h1><p class="lead">This is exactly what HR sent. Change anything that isn't right.</p>
+  $("#view").innerHTML=`${stepper(1)}<h1>About you</h1><p class="lead">This is exactly what HR sent. Change anything that isn't right.</p>
     <label for="n">Full name, as on your ID</label><input id="n" class="${iss.some(x=>x.k==="name")?"bad":""}" value="${esc(d.name)}" autocomplete="name" autocapitalize="words" enterkeyhint="next"><div id="nerr">${errHtml(iss,"name")}</div>
     <label>Date of birth</label>${dobField("d",d.dob,iss.some(x=>x.k==="dob"))}<div id="derr">${errHtml(iss,"dob")}</div>
     <label>Gender</label><div class="seg" id="g" role="radiogroup">${[["F","Female"],["M","Male"],["X","Other"]].map(([v,l])=>`<button type="button" role="radio" aria-checked="${d.gender===v}" data-v="${v}" class="${d.gender===v?"on":""}">${l}</button>`).join("")}</div>
@@ -328,7 +479,7 @@ function stepYou(){
 }
 function stepFamily(){
   const d=S.draft, iss=checks(d);
-  $("#app").innerHTML=`${stepper(2)}<h1>Your family</h1><p class="lead">Anyone not listed here is <b>not covered</b> from ${RENEWAL}.</p>
+  $("#view").innerHTML=`${stepper(2)}<h1>Your family</h1><p class="lead">Anyone not listed here is <b>not covered</b> from ${RENEWAL}.</p>
     ${d.deps.length?"":`<div class="alert am">${I.alert}<span>No one is added yet. Married, or have children? Adding them costs you nothing.</span></div>`}
     <div class="card" style="padding:2px 18px">
       ${d.deps.map((x,i)=>`<div class="row">${avatar(x.name)}<div class="grow"><div style="font-weight:600">${esc(x.name||"New member")}</div><div class="xs mute">${esc(x.rel)} · ${fmt(x.dob)}</div>${errHtml(iss,"dep"+i)}</div><button class="link" data-ed="${i}" aria-label="Edit ${esc(x.name)}">Edit</button></div>`).join("")}
@@ -375,7 +526,7 @@ function diff(e,d){
 function stepConfirm(){
   const e=me(), d=S.draft, ch=diff(e,d);
   const g={F:"Female",M:"Male",X:"Other"};
-  $("#app").innerHTML=`${stepper(3)}<h1>Does this look right?</h1><p class="lead">This is exactly what goes to the insurer.</p>
+  $("#view").innerHTML=`${stepper(3)}<h1>Does this look right?</h1><p class="lead">This is exactly what goes to the insurer.</p>
     <div class="card" style="padding:2px 18px">
       <div class="row">${avatar(d.name)}<div class="grow"><div style="font-weight:600">${esc(d.name)}</div><div class="xs mute">You · ${fmt(d.dob)} · ${g[d.gender]||"—"}</div></div></div>
       ${d.deps.map(x=>`<div class="row">${avatar(x.name)}<div class="grow"><div style="font-weight:600">${esc(x.name)}</div><div class="xs mute">${esc(x.rel)} · ${fmt(x.dob)} · ${g[x.gender]||"—"}</div></div></div>`).join("")}
@@ -392,7 +543,7 @@ function done(already){
   const e=me(), ts=teamStats(e.team), b=board(), left=ts.n-ts.v;
   const rank=ts.done.slice().sort((x,y)=>x.verifiedAt-y.verifiedAt).findIndex(x=>x.id===e.id)+1;
   const msg=encodeURIComponent(`${e.team} is at ${ts.p}% on CoverCheck. ${left} of us still need to check before HR sends the insurance file. It takes a minute, and a wrong name or birth date can stop cashless treatment at the hospital. Check yours: ${SHARE_URL}`);
-  $("#app").innerHTML=`<div class="done-ic">${I.check}</div>
+  $("#view").innerHTML=`<div class="done-ic">${I.check}</div>
     <div class="center"><h1 style="margin-top:18px">${already?"You're all set":"Your family is covered"}</h1>
     <p class="lead">${already?"You've already checked your details.":"Your details go to the insurer exactly as you confirmed them."}</p></div>
     <div class="card hero"><div class="stats"><div><b class="num">#${rank}</b><span class="sm">in ${esc(e.team)} to check</span></div><div><b class="num">${ts.p}%</b><span class="sm">team done · ${left} to go</span></div></div></div>
@@ -412,7 +563,7 @@ function hr(){
   const types={}; S.emps.forEach(e=>(e.changes||[]).forEach(c=>types[c]=(types[c]||0)+1));
   const risky=S.emps.filter(e=>e.status!=="verified"&&checks(e).length);
   const lives=S.emps.reduce((s,e)=>s+1+e.deps.length,0);
-  $("#app").innerHTML=`${topbar()}
+  $("#view").innerHTML=`${topbar()}
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
       <div><h1>Enrolment check</h1><p class="lead">The file goes to the insurer in ${LOCK_DAYS} days.</p></div>
       <div class="head-actions" style="gap:8px"><button class="btn o sm" id="nudge2">${I.bell} Remind ${pend} pending</button><button class="btn p sm" id="csv2">${I.dl} Download clean file (CSV)</button></div>
@@ -453,13 +604,7 @@ function exportCsv(){
 }
 
 /* ---------- prototype controls ---------- */
-function fillWho(){
-  $("#who").innerHTML=S.emps.map(e=>`<option value="${e.id}" ${e.id===S.cur?"selected":""}>${esc(e.first)} · ${esc(e.team)}${e.status==="verified"?" ✓":""}</option>`).join("");
-  $("#hrBtn").classList.toggle("on",S.view==="hr");
-}
-$("#who").onchange=ev=>{ S.cur=ev.target.value; S.view="emp"; S.step=0; render(); };
-$("#hrBtn").onclick=()=>{ S.view=S.view==="hr"?"emp":"hr"; render(); };
-$("#reset").onclick=()=>{ try{localStorage.removeItem(KEY);}catch(e){} load(); render(); toast("Demo reset"); };
+window.addEventListener("hashchange",render);
 render();
 </script>
 </body>
