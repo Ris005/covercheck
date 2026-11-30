@@ -188,7 +188,7 @@ function checks(p){
   p.deps.forEach((d,i)=>{
     const da=age(d.dob);
     if(!d.name||!d.dob) out.push({k:"dep"+i,m:`${d.rel}: add both name and date of birth.`});
-    else if(d.rel==="Child" && a && (a-da)<15) out.push({k:"dep"+i,m:`${d.name} would be only ${Math.round(a-da)} years younger than you.`});
+    else if(d.rel==="Child" && a && (a-da)<15) out.push({k:"dep"+i,m:a-da<=0?`${d.name} would be older than you. Check either date of birth.`:`${d.name} would be only ${Math.round(a-da)} years younger than you. Check either date of birth.`});
     else if(d.rel==="Child" && da>25) out.push({k:"dep"+i,m:`Children are covered up to age 25.`});
     else if(d.rel==="Spouse" && da<18) out.push({k:"dep"+i,m:`Spouse must be 18 or older.`});
   });
@@ -252,11 +252,12 @@ function stepFamily(){
   dock(`<button class="btn p" id="nx">Continue</button>`);
   const editor=i=>{
     const x=i===-1?{rel:"Child",name:"",dob:"",gender:"F"}:d.deps[i];
-    $("#ed").innerHTML=`<div class="card"><h2>${i===-1?"Add a family member":"Edit "+esc(x.name)}</h2>
+    $("#ed").innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${i===-1?"Add a family member":"Edit "+esc(x.name)}</h2>${i>-1?`<button class="link" id="ex" style="color:var(--red)">Remove</button>`:""}</div>
       <label>Relation</label><div class="seg" id="er">${["Spouse","Child","Parent"].map(r=>`<button data-v="${r}" class="${x.rel===r?"on":""}">${r}</button>`).join("")}</div>
       <label for="en">Full name</label><input id="en" value="${esc(x.name)}">
-      <label for="edb">Date of birth</label><input id="edb" type="date" value="${esc(x.dob)}">
-      <div style="display:flex;gap:8px;margin-top:16px"><button class="btn b" id="es">Save</button>${i>-1?`<button class="btn q" id="ex" style="color:var(--red)">Remove</button>`:""}</div></div>`;
+      <label for="edb">Date of birth</label><input id="edb" type="date" value="${esc(x.dob)}"></div>`;
+    dock(`<div style="display:flex;gap:8px"><button class="btn q" id="ec" style="flex:0 0 30%">Cancel</button><button class="btn b" id="es">Save</button></div>`);
+    $("#ec").onclick=()=>render();
     let rel=x.rel;
     document.querySelectorAll("#er button").forEach(b=>b.onclick=()=>{ rel=b.dataset.v; document.querySelectorAll("#er button").forEach(o=>o.classList.toggle("on",o===b)); });
     $("#es").onclick=()=>{ const y={rel,name:$("#en").value.trim(),dob:$("#edb").value,gender:x.gender}; if(!y.name||!y.dob) return toast("Add a name and date of birth"); if(i===-1) d.deps.push(y); else d.deps[i]=y; render(); };
