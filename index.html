@@ -133,6 +133,7 @@ const I = {
 const COMPANY = "Acme Logistics";
 const RENEWAL = "1 April";
 const LOCK_DAYS = 3;
+const SHARE_URL = location.protocol.startsWith("http") ? location.origin + location.pathname : "https://ris005.github.io/covercheck/";
 const TEAMS = ["Sales North","Warehouse Pune","Finance","Tech"];
 const FIRST = ["Aarav","Diya","Kabir","Meera","Rohan","Sana","Vikram","Isha","Arjun","Nisha","Kunal","Pooja","Rahul","Tara","Dev","Anika","Yash","Riya","Neel","Zoya","Om","Kiara","Ishaan","Myra","Vivaan","Aisha","Reyansh","Saanvi","Aditya","Avni","Krish","Navya","Shaurya","Ira","Atharv","Pari"];
 const LAST = ["Sharma","Iyer","Khan","Das","Patel","Rao","Gupta","Nair","Singh","Mehta","Bose","Reddy"];
@@ -292,7 +293,7 @@ function stepConfirm(){
 function done(already){
   const e=me(), ts=teamStats(e.team), b=board(), left=ts.n-ts.v;
   const rank=ts.done.slice().sort((x,y)=>x.verifiedAt-y.verifiedAt).findIndex(x=>x.id===e.id)+1;
-  const msg=encodeURIComponent(`${e.team} is at ${ts.p}% on CoverCheck. ${left} of us still need to check before HR sends the insurance file. It takes a minute, and a wrong name or birth date can stop cashless treatment at the hospital: https://covercheck.example/acme`);
+  const msg=encodeURIComponent(`${e.team} is at ${ts.p}% on CoverCheck. ${left} of us still need to check before HR sends the insurance file. It takes a minute, and a wrong name or birth date can stop cashless treatment at the hospital. Check yours: ${SHARE_URL}`);
   $("#app").innerHTML=`<div class="done-ic">${I.check}</div>
     <div class="center"><h1 style="margin-top:16px">${already?"You're all set":"Your family is covered"}</h1>
     <p class="lead">${already?"You've already checked.":"Your details go to the insurer exactly as you confirmed them."}</p></div>
