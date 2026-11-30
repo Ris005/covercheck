@@ -3,105 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F6F5F1">
+<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1113" media="(prefers-color-scheme: dark)">
+<meta name="description" content="CoverCheck: check your family's health-cover details in a minute before HR sends them to the insurer.">
 <title>CoverCheck</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* Palette: warm ivory paper, deep forest green, soft gold accent (premium fintech / health) */
 :root{
-  --paper:#F6F5F1; --card:#FFFFFF; --ink:#111418; --ink2:#3D434B; --mute:#6E737A; --line:#E6E3DC; --line2:#EFEDE8;
-  --brand:#0E6B5C; --brand-ink:#FFFFFF; --brand-soft:#E3F0EC; --amber:#A45A00; --amber-soft:#FCF1DF;
-  --red:#B42318; --red-soft:#FDECEA; --wa:#1FAF58;
-  --r:18px; --r-sm:12px;
+  --paper:#F6F4EF; --card:#FFFFFF; --ink:#101418; --ink2:#3B4148; --mute:#6B7178; --line:#E7E3DA; --line2:#F0EDE6;
+  --brand:#0F5C4E; --brand-hi:#13806C; --brand-soft:#E3EFEA; --on-brand:#FFFFFF;
+  --hero:#0C2F2A; --hero2:#124238; --hero-ink:#F3EFE4; --hero-mute:#A9BDB5; --gold:#D9B26A; --gold-soft:#3A3A26;
+  --amber:#9A5B00; --amber-soft:#FBF0DC; --red:#B42318; --red-soft:#FCEBE8; --wa:#1FAF58;
+  --proto:#ECE9E1; --shadow:0 1px 2px rgba(16,20,24,.04),0 8px 24px rgba(16,20,24,.06);
+  --r:20px; --r-sm:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0E1113; --card:#161A1D; --ink:#ECEAE4; --ink2:#C9C6BF; --mute:#8D939A; --line:#262B30; --line2:#1E2226;
+    --brand:#3FB59A; --brand-hi:#5CCBB0; --brand-soft:#16302A; --on-brand:#06120F;
+    --hero:#10261F; --hero2:#173A30; --hero-ink:#F3EFE4; --hero-mute:#93ABA2;
+    --amber:#E3A54A; --amber-soft:#2B2213; --red:#F0766B; --red-soft:#2E1715;
+    --proto:#14181B; --shadow:none;
+  }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
-/* prototype controls: deliberately quiet so the product is what you see */
-.proto{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line);background:#EFEDE7}
-.proto select,.proto button{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px;color:var(--ink2)}
-.proto button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* prototype controls: deliberately quiet */
+.proto{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line);background:var(--proto)}
+.proto select,.proto button{font-size:12px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 9px;color:var(--ink2);max-width:52vw}
+.proto button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
-.wrap{max-width:420px;margin:0 auto;padding:0 16px 120px}
-.top{display:flex;align-items:center;gap:10px;padding:16px 0 8px}
-.logo{width:32px;height:32px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.5px}
+.wrap{max-width:440px;margin:0 auto;padding:0 16px 132px}
+.wrap.wide{max-width:1080px;padding-bottom:48px}
+.top{display:flex;align-items:center;gap:10px;padding:18px 0 6px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--hero);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.5px}
 .top .t{font-weight:600;font-size:14px;line-height:1.2}.top .s{font-size:12px;color:var(--mute)}
-.top .lock{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--amber);background:var(--amber-soft);padding:5px 9px;border-radius:99px}
+.top .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.lock{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--amber);background:var(--amber-soft);padding:6px 10px;border-radius:99px;white-space:nowrap}
 
-h1{font-size:27px;line-height:1.15;letter-spacing:-.02em;margin:18px 0 10px;font-weight:700}
+h1{font-size:clamp(25px,6.6vw,30px);line-height:1.14;letter-spacing:-.022em;margin:18px 0 10px;font-weight:700}
 h2{font-size:17px;letter-spacing:-.01em;margin:0 0 4px;font-weight:600}
 p{margin:0}
 .lead{color:var(--ink2);font-size:15.5px}
 .mute{color:var(--mute)}.sm{font-size:13px}.xs{font-size:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:14px}
-.sect{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:22px 4px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:14px;box-shadow:var(--shadow)}
+.sect{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:24px 4px 8px}
 
-.alert{display:flex;gap:10px;align-items:flex-start;background:var(--red-soft);color:var(--red);border-radius:var(--r-sm);padding:12px;font-size:13.5px;margin-top:14px}
+/* hero card: dark green with gold progress */
+.hero{background:linear-gradient(145deg,var(--hero),var(--hero2));color:var(--hero-ink);border:0;box-shadow:0 10px 30px rgba(12,47,42,.25)}
+.hero .mute,.hero .sm{color:var(--hero-mute)}
+.hero .ring .bg{stroke:rgba(255,255,255,.12)}.hero .ring .fg{stroke:var(--gold)}.hero .ring text{fill:var(--hero-ink)}
+.hero .stack span{border-color:var(--hero)}
+
+.alert{display:flex;gap:10px;align-items:flex-start;background:var(--red-soft);color:var(--red);border-radius:var(--r-sm);padding:12px 14px;font-size:13.5px;margin-top:14px}
 .alert.am{background:var(--amber-soft);color:var(--amber)}
 .alert svg{flex:none;margin-top:1px}
 
-/* team progress */
 .team{display:flex;gap:16px;align-items:center}
-.ring{flex:none}
-.ring circle{fill:none;stroke-width:7}
-.ring .bg{stroke:var(--line2)}.ring .fg{stroke:var(--brand);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.ring{flex:none}.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:var(--line2)}.ring .fg{stroke:var(--brand);stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
 .ring text{font:700 15px Inter,system-ui;fill:var(--ink)}
-.stack{display:flex;margin-top:8px}.stack span{width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-7px;display:grid;place-items:center;font-size:10.5px;font-weight:600;color:#fff}
-.stack span:first-child{margin-left:0}.stack .more{background:var(--line2);color:var(--ink2)}
+.stack{display:flex;margin-top:10px}.stack span{width:26px;height:26px;border-radius:50%;border:2px solid var(--card);margin-left:-7px;display:grid;place-items:center;font-size:10px;font-weight:600;color:#fff}
+.stack span:first-child{margin-left:0}.stack .more{background:rgba(255,255,255,.14);color:var(--hero-ink)}
 
-/* list rows */
 .row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line2)}
-.row:last-child{border-bottom:0}.row .grow{flex:1;min-width:0}
+.row:last-child{border-bottom:0}.grow{flex:1;min-width:0}
 .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;flex:none;color:#fff}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:14.5px}.kv:last-child{border:0}.kv span:first-child{color:var(--mute)}
-.link{background:none;border:0;color:var(--brand);font-weight:600;font-size:14px;padding:6px 0;cursor:pointer}
-.tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--line2);color:var(--ink2)}
-.tag.ok{background:var(--brand-soft);color:var(--brand)}.tag.bad{background:var(--red-soft);color:var(--red)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:14.5px}.kv:last-child{border:0}.kv span:first-child{color:var(--mute)}.kv span:last-child{text-align:right;font-weight:500}
+.link{background:none;border:0;color:var(--brand);font-weight:600;font-size:14px;padding:8px 0;cursor:pointer}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--line2);color:var(--ink2);white-space:nowrap}
+.tag.ok{background:var(--brand-soft);color:var(--brand)}.tag.bad{background:var(--red-soft);color:var(--red)}.tag.gold{background:var(--gold);color:#2A2210}
 
-/* forms */
 label{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin:16px 0 6px}
-input,select.f{width:100%;font:16px Inter,system-ui;padding:13px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff;color:var(--ink);appearance:none}
+input,select.f{width:100%;font:16px Inter,system-ui;padding:13px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);color:var(--ink);appearance:none;-webkit-appearance:none;min-height:50px}
+input[type=date]{color-scheme:light dark}
 input:focus,select.f:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
-input.bad{border-color:var(--red)}
-.err{color:var(--red);font-size:12.5px;margin-top:6px;display:flex;gap:6px}
-.seg{display:flex;background:var(--line2);border-radius:var(--r-sm);padding:3px}
-.seg button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font-size:14px;font-weight:500;color:var(--mute);cursor:pointer}
-.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px #0000001a}
-.check{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--ink2);margin-top:16px;cursor:pointer}
-.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--brand);appearance:auto}
+input.bad{border-color:var(--red);background:var(--red-soft)}
+.err{color:var(--red);font-size:12.5px;margin-top:6px;display:flex;gap:6px;align-items:flex-start}.err svg{flex:none;margin-top:1px}
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
+.dob{display:grid;grid-template-columns:1fr 1fr 1.55fr;gap:8px}.dob input{text-align:center;letter-spacing:.04em}
+.dob span{display:block;font-size:11.5px;color:var(--mute);margin-bottom:4px;text-align:center}
+.okmark{color:var(--brand);font-size:12.5px;margin-top:6px;display:flex;gap:6px;align-items:center;font-weight:500}
+.seg{display:flex;background:var(--line2);border-radius:var(--r-sm);padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:none;padding:11px 6px;border-radius:9px;font-size:14px;font-weight:500;color:var(--mute);cursor:pointer;min-height:44px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--ink2);margin-top:16px;cursor:pointer;font-weight:400}
+.check input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--brand);appearance:auto;-webkit-appearance:checkbox}
 
-/* stepper */
 .stepper{display:flex;align-items:center;gap:10px;padding:14px 0 0}
-.stepper .bars{display:flex;gap:5px;flex:1}.stepper .bars i{flex:1;height:3px;border-radius:3px;background:var(--line)}.stepper .bars i.on{background:var(--ink)}
-.back{border:0;background:none;padding:4px;cursor:pointer;display:grid;place-items:center;border-radius:8px;color:var(--ink)}
+.stepper .bars{display:flex;gap:5px;flex:1}.stepper .bars i{flex:1;height:3px;border-radius:3px;background:var(--line)}.stepper .bars i.on{background:var(--brand)}
+.back{border:0;background:none;padding:6px;cursor:pointer;display:grid;place-items:center;border-radius:10px;color:var(--ink);min-width:40px;min-height:40px}
 
-/* sticky action bar like a native app */
-.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--paper) 70%,#F6F5F100)}
-.dock .in{max-width:420px;margin:0 auto}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:16px;font-weight:600;font-size:16px;cursor:pointer;transition:transform .08s,opacity .2s;text-decoration:none}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--paper) 72%,transparent);z-index:4}
+.dock .in{max-width:408px;margin:0 auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:16px;font-weight:600;font-size:16px;cursor:pointer;transition:transform .08s,opacity .2s,background .2s;text-decoration:none;min-height:54px}
 .btn:active{transform:scale(.985)}
-.btn.p{background:var(--ink);color:#fff}.btn.b{background:var(--brand);color:#fff}.btn.g{background:var(--wa);color:#fff}
-.btn.q{background:transparent;color:var(--ink2);padding:12px;font-weight:500;font-size:14.5px}
-.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.p{background:var(--ink);color:var(--paper)}.btn.b{background:var(--brand);color:var(--on-brand)}.btn.g{background:var(--wa);color:#fff}
+.btn.o{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.q{background:transparent;color:var(--ink2);font-weight:500;font-size:15px}
+.btn.sm{min-height:44px;padding:11px 16px;font-size:14.5px;width:auto}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+@media (hover:hover){.btn.p:hover{opacity:.9}.btn.b:hover{background:var(--brand-hi)}.link:hover{text-decoration:underline}}
 
-/* done */
-.done-ic{width:64px;height:64px;border-radius:50%;background:var(--brand);display:grid;place-items:center;margin:28px auto 0;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.done-ic{width:68px;height:68px;border-radius:50%;background:var(--brand);display:grid;place-items:center;margin:30px auto 0;animation:pop .5s cubic-bezier(.2,1.4,.4,1);box-shadow:0 0 0 10px var(--brand-soft)}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .center{text-align:center}
-.stat{display:flex;gap:10px;margin-top:14px}.stat>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px}
-.stat b{display:block;font-size:22px;letter-spacing:-.02em}
-.rank{width:24px;font-weight:600;color:var(--mute);font-size:13px}
-.minibar{height:6px;background:var(--line2);border-radius:6px;overflow:hidden;margin-top:6px}.minibar i{display:block;height:100%;background:var(--brand);border-radius:6px}
-.you{background:var(--brand-soft);margin:0 -10px;padding:13px 10px;border-radius:12px;border:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:0}.stats>div{padding:2px 4px}.stats>div+div{border-left:1px solid rgba(255,255,255,.12);padding-left:18px}
+.stats b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1;color:var(--gold)}
+.rank{width:22px;font-weight:600;color:var(--mute);font-size:13px;text-align:center}
+.minibar{height:6px;background:var(--line2);border-radius:6px;overflow:hidden;margin-top:7px}.minibar i{display:block;height:100%;background:var(--brand);border-radius:6px;transition:width .8s}
+.you{background:var(--brand-soft);margin:0 -10px;padding:13px 10px;border-radius:12px;border-bottom-color:transparent}
+.medal{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--gold);color:#2A2210}
 
 .guard{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--mute);margin:22px 4px 0}
 .guard svg{flex:none;margin-top:2px}
-table{width:100%;border-collapse:collapse;font-size:13px}th{font-weight:500;color:var(--mute);font-size:12px;text-align:left;padding:0 6px 8px 0}td{padding:10px 6px 10px 0;border-top:1px solid var(--line2);vertical-align:top}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13.5px;padding:10px 14px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw}
-.toast.show{opacity:1}
+
+/* HR dashboard */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:24px;letter-spacing:-.02em;line-height:1.15}.kpi span{font-size:12px;color:var(--mute)}
+.issue{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line2);align-items:flex-start}.issue:last-child{border:0}
+.issue .av{width:34px;height:34px;font-size:12px}
+.hrgrid{display:grid;gap:0}
+.head-actions{display:none}
+@media (min-width:900px){
+  .wrap.wide .hrgrid{grid-template-columns:1.05fr 1fr;gap:24px;align-items:start}
+  .wrap.wide .head-actions{display:flex}
+  .wrap.wide h1{font-size:34px}
+  .hr-dock-mobile{display:none!important}
+}
+@media (min-width:600px){ .wrap:not(.wide){padding-top:12px} }
+
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--paper);font-size:13.5px;padding:11px 16px;border-radius:12px;opacity:0;transition:all .25s;pointer-events:none;max-width:90vw;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -111,101 +153,138 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{font-weight:500;colo
   <button id="hrBtn">HR view</button>
   <button id="reset">Reset</button>
 </div>
-<div class="wrap" id="app"></div>
+<main class="wrap" id="app"></main>
 <div class="dock" id="dock"><div class="in" id="dockIn"></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ---------- icons (inline, stroke style) ---------- */
+/* ---------- icons ---------- */
 const I = {
   lock:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
   clock:`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
-  alert:`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>`,
+  alert:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.01"/></svg>`,
   back:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`,
-  check:`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
+  check:`<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
   plus:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
-  shield:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>`,
   dl:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>`,
+  bell:`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>`,
   wa:`<svg width="19" height="19" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>`,
 };
 
-/* ---------- dummy data (no real people) ---------- */
+/* ---------- dummy data (fictional company and people) ---------- */
 const COMPANY = "Acme Logistics";
 const RENEWAL = "1 April";
 const LOCK_DAYS = 3;
 const SHARE_URL = location.protocol.startsWith("http") ? location.origin + location.pathname : "https://ris005.github.io/covercheck/";
 const TEAMS = ["Sales North","Warehouse Pune","Finance","Tech"];
-const FIRST = ["Aarav","Diya","Kabir","Meera","Rohan","Sana","Vikram","Isha","Arjun","Nisha","Kunal","Pooja","Rahul","Tara","Dev","Anika","Yash","Riya","Neel","Zoya","Om","Kiara","Ishaan","Myra","Vivaan","Aisha","Reyansh","Saanvi","Aditya","Avni","Krish","Navya","Shaurya","Ira","Atharv","Pari"];
+const F_NAMES = ["Diya","Meera","Sana","Isha","Nisha","Pooja","Tara","Anika","Riya","Zoya","Kiara","Myra","Aisha","Saanvi","Avni","Navya","Ira","Pari"];
+const M_NAMES = ["Aarav","Kabir","Rohan","Vikram","Arjun","Kunal","Rahul","Dev","Yash","Neel","Om","Ishaan","Vivaan","Reyansh","Aditya","Krish","Shaurya","Atharv"];
 const LAST = ["Sharma","Iyer","Khan","Das","Patel","Rao","Gupta","Nair","Singh","Mehta","Bose","Reddy"];
-const PALETTE = ["#0E6B5C","#7C5C3B","#3E5C8A","#8A3E5C","#5C6B2E","#2E6B7C","#6B4C8A","#9A5B23"];
-const colorOf = s => PALETTE[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%PALETTE.length];
-const initials = n => String(n||"?").split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
+const PALETTE = ["#0F5C4E","#8A5A2B","#35598A","#8A3E5C","#5B6B2A","#25707E","#6A4C8C","#A0522D","#3E6B4F","#7A4E3A"];
+const colorOf = s => { let h=0; for(const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0; return PALETTE[h%PALETTE.length]; };
+const initials = n => String(n||"?").trim().split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
+const pad = n => String(n).padStart(2,"0");
 function seed(){
-  let rnd = 7; const R = n => (rnd = (rnd*9301+49297)%233280, Math.floor(rnd/233280*n));
+  let rnd = 11; const R = n => (rnd = (rnd*9301+49297)%233280, Math.floor(rnd/233280*n));
   const emps = [];
-  FIRST.forEach((fn,i)=>{
-    const team = TEAMS[i%4], ln = LAST[R(LAST.length)];
-    const y = 1975+R(25), dob = `${y}-${String(1+R(12)).padStart(2,"0")}-${String(1+R(27)).padStart(2,"0")}`;
+  for(let i=0;i<36;i++){
+    const g = i%2 ? "F" : "M", own = g==="F"?F_NAMES:M_NAMES, other = g==="F"?M_NAMES:F_NAMES;
+    const fn = own[Math.floor(i/2)], ln = LAST[(i*5+R(3))%LAST.length], team = TEAMS[i%4];
+    const y = 1976+R(22), dob = `${y}-${pad(1+R(12))}-${pad(1+R(27))}`;
     const deps = [];
-    if (R(10)<7) deps.push({rel:"Spouse",name:FIRST[(i+7)%FIRST.length]+" "+ln,dob:`${y+R(4)}-0${1+R(8)}-1${R(9)}`,gender:R(2)?"F":"M"});
-    if (R(10)<5) deps.push({rel:"Child",name:FIRST[(i+3)%FIRST.length]+" "+ln,dob:`${y+26+R(8)}-0${1+R(8)}-0${1+R(8)}`,gender:R(2)?"F":"M"});
-    const e = {id:"ACM"+(1001+i),name:fn+" "+ln,first:fn,team,dob,gender:R(2)?"F":"M",deps,status:"pending",changes:[],verifiedAt:null};
-    // seeded HR-file mistakes, the kind insurers reject
-    if (i%5===1) e.dob = `${y+50}-01-01`;
-    if (i%7===2 && e.deps.length) e.deps[e.deps.length-1].dob = `${y-3}-05-05`;
-    if (i%6===3) e.name = e.name.toUpperCase().replace("A","AA");
+    if (R(10)<7) deps.push({rel:"Spouse",name:other[(i*5+3)%18]+" "+ln,dob:`${y-2+R(5)}-${pad(1+R(12))}-${pad(1+R(27))}`,gender:g==="F"?"M":"F"});
+    if (R(10)<6){ const cg=R(2)?"F":"M"; deps.push({rel:"Child",name:(cg==="F"?F_NAMES:M_NAMES)[(i*7+1)%18]+" "+ln,dob:`${Math.min(2025,y+27+R(9))}-${pad(1+R(12))}-${pad(1+R(27))}`,gender:cg}); }
+    const e = {id:"ACM"+(1001+i),name:fn+" "+ln,first:fn,team,dob,gender:g,deps,status:"pending",changes:[],verifiedAt:null};
+    // the mistakes HR files usually carry
+    if (i%5===1) e.dob = `${y+50}-01-01`;                                         // default/placeholder DOB
+    if (i%7===2 && e.deps.some(d=>d.rel==="Child")) e.deps.find(d=>d.rel==="Child").dob = `${y-3}-05-05`; // child born before parent
+    if (i%6===3) e.name = e.name.toUpperCase();                                  // all-caps export, spelling unchecked
+    if (i%9===4 && !e.deps.length) e.note = "no family";                         // likely missing dependants
     if ([0.75,0.55,0.35,0.2][i%4] > (i*37%100)/100 && i%5!==1 && i%7!==2 && i%6!==3) { e.status="verified"; e.verifiedAt=Date.now()-(1+R(48))*36e5; }
     emps.push(e);
-  });
+  }
   return emps;
 }
 
-/* ---------- state (browser storage = demo convenience only) ---------- */
-const KEY="covercheck-demo-v2";
+/* ---------- state (browser storage is only a demo convenience) ---------- */
+const KEY="covercheck-demo-v3";
 let S;
 function load(){ try{ S = JSON.parse(localStorage.getItem(KEY)); }catch(e){ S=null; }
   if(!S||!S.emps){ S={emps:seed(),cur:"ACM1002",view:"emp",step:0,draft:null}; } }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 load();
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const me = () => S.emps.find(e=>e.id===S.cur);
 const teamStats = t => { const m=S.emps.filter(e=>e.team===t); const v=m.filter(e=>e.status==="verified"); return {t,n:m.length,v:v.length,p:Math.round(100*v.length/m.length),done:v}; };
 const board = () => TEAMS.map(teamStats).sort((a,b)=>b.p-a.p||b.v-a.v);
 const age = d => (new Date("2027-04-01")-new Date(d))/(365.25*864e5);
 const fmt = d => { if(!d) return "—"; const x=new Date(d); return isNaN(x)?"—":x.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}); };
-function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2400); }
-function dock(html){ $("#dockIn").innerHTML=html; $("#dock").style.display=html?"block":"none"; }
+const plural = (n,w,ws) => `${n} ${n===1?w:(ws||w+"s")}`;
+const TODAY = "2027-03-31";
+let toastT; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2400); }
+function dock(html){ $("#dockIn").innerHTML=html||""; $("#dock").style.display=html?"block":"none"; }
 
-/* ---------- checks: catch what the insurer would reject ---------- */
+/* ---------- checks: what the insurer would reject. m = to the employee, h = to HR ---------- */
 function checks(p){
-  const out=[]; const a=age(p.dob);
-  if(!p.dob||isNaN(new Date(p.dob))) out.push({k:"dob",m:"Date of birth is missing."});
-  else if(a<18||a>70) out.push({k:"dob",m:`That makes you ${Math.max(0,Math.floor(a))} on 1 April. Check the year?`});
-  if(!/^[A-Za-z][A-Za-z .'-]{1,60}$/.test(p.name||"")) out.push({k:"name",m:"Letters only, exactly as on your ID card."});
-  else if(p.name===p.name.toUpperCase()) out.push({k:"name",m:"Your name is in capitals. Is the spelling right?"});
-  if(p.deps.filter(d=>d.rel==="Spouse").length>1) out.push({k:"deps",m:"Only one spouse can be covered."});
+  const out=[]; const a=age(p.dob); const yrs=Math.max(0,Math.floor(a));
+  if(p.dob==="invalid") out.push({k:"dob",m:"That isn't a real date. Check the day and month.",h:"Date of birth is not a real date"});
+  else if(!p.dob||isNaN(new Date(p.dob))) out.push({k:"dob",m:"Add your full date of birth.",h:"Date of birth missing"});
+  else if(p.dob>TODAY) out.push({k:"dob",m:"This date is in the future. Please check the year.",h:"Date of birth is in the future"});
+  else if(a<18||a>70) out.push({k:"dob",m:`This makes you ${yrs} years old on 1 April. Please check the year.`,h:`Date of birth gives age ${yrs}`});
+  const nm=(p.name||"").trim();
+  if(!nm) out.push({k:"name",m:"Add your full name.",h:"Name missing"});
+  else if(!/^[A-Za-z][A-Za-z .'-]{1,60}$/.test(nm)) out.push({k:"name",m:"Use letters only, exactly as on your ID card.",h:"Name has numbers or symbols"});
+  else if(!/\s/.test(nm)) out.push({k:"name",m:"Add your surname as well.",h:"Surname missing"});
+  else if(nm===nm.toUpperCase()) out.push({k:"name",m:"Your name is all in capitals. Write it as on your ID card.",h:"Name in capitals, spelling not confirmed"});
+  if(p.deps.filter(d=>d.rel==="Spouse").length>1) out.push({k:"deps",m:"Only one spouse can be covered.",h:"More than one spouse"});
   p.deps.forEach((d,i)=>{
-    const da=age(d.dob);
-    if(!d.name||!d.dob) out.push({k:"dep"+i,m:`${d.rel}: add both name and date of birth.`});
-    else if(d.rel==="Child" && a && (a-da)<15) out.push({k:"dep"+i,m:a-da<=0?`${d.name} would be older than you. Check either date of birth.`:`${d.name} would be only ${Math.round(a-da)} years younger than you. Check either date of birth.`});
-    else if(d.rel==="Child" && da>25) out.push({k:"dep"+i,m:`Children are covered up to age 25.`});
-    else if(d.rel==="Spouse" && da<18) out.push({k:"dep"+i,m:`Spouse must be 18 or older.`});
+    const da=age(d.dob), dn=esc(d.name||d.rel);
+    if(!d.name||!d.dob||d.dob==="invalid") out.push({k:"dep"+i,m:`Add both a name and a real date of birth.`,h:`${d.rel}: name or date of birth missing`});
+    else if(d.dob>TODAY) out.push({k:"dep"+i,m:`This date of birth is in the future.`,h:`${d.rel} ${d.name}: date of birth in the future`});
+    else if(d.rel==="Child" && a && (a-da)<15) out.push({k:"dep"+i,m:a-da<=0?`This makes ${d.name} older than you. Check either date of birth.`:`This makes ${d.name} only ${Math.round(a-da)} years younger than you. Check either date of birth.`,h:`Child ${d.name} born before or too close to the employee`});
+    else if(d.rel==="Child" && da>25) out.push({k:"dep"+i,m:`Children are covered up to age 25.`,h:`Child ${d.name} is over 25`});
+    else if(d.rel==="Spouse" && da<18) out.push({k:"dep"+i,m:`A spouse must be 18 or older.`,h:`Spouse ${d.name} is under 18`});
+    else if(d.rel==="Parent" && a && (da-a)<15) out.push({k:"dep"+i,m:`A parent should be at least 15 years older than you. Check the year.`,h:`Parent ${d.name} not older than the employee`});
   });
-  const seen=new Set(); p.deps.forEach(d=>{const k=(d.name||"").toLowerCase()+d.dob; if(d.name&&seen.has(k)) out.push({k:"deps",m:`${d.name} is added twice.`}); seen.add(k);});
+  const seen=new Set(); p.deps.forEach(d=>{const k=(d.name||"").toLowerCase().trim()+d.dob; if(d.name&&seen.has(k)) out.push({k:"deps",m:`${d.name} is added twice.`,h:`${d.name} listed twice`}); seen.add(k);});
   return out;
 }
-const errHtml = (iss,k) => iss.filter(x=>x.k===k).map(x=>`<div class="err">${I.alert}<span>${esc(x.m)}</span></div>`).join("");
+const errHtml = (iss,k) => iss.filter(x=>x.k===k).map(x=>`<div class="err" role="alert">${I.alert}<span>${esc(x.m)}</span></div>`).join("");
 
-/* ---------- shared bits ---------- */
-function topbar(){ return `<div class="top"><div class="logo">AL</div><div><div class="t">${COMPANY}</div><div class="s">Health cover 2027–28</div></div><div class="lock">${I.clock} Locks in ${LOCK_DAYS} days</div></div>`; }
-function ring(p,size=72){ const r=(size-8)/2, c=2*Math.PI*r; return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle class="bg" cx="${size/2}" cy="${size/2}" r="${r}"/><circle class="fg" cx="${size/2}" cy="${size/2}" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" class="num">${p}%</text></svg>`; }
-function stack(list){ const show=list.slice(-4).reverse(); return `<div class="stack">${show.map(e=>`<span style="background:${colorOf(e.name)}">${initials(e.name)}</span>`).join("")}${list.length>4?`<span class="more">+${list.length-4}</span>`:""}</div>`; }
-function stepper(n){ return `<div class="stepper"><button class="back" id="bk" aria-label="Back">${I.back}</button><div class="bars">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div><span class="xs mute num">${n} of 3</span></div>`; }
+/* ---------- shared pieces ---------- */
+function topbar(extra=""){ return `<div class="top"><div class="logo">AL</div><div><div class="t">${COMPANY}</div><div class="s">Health cover 2027–28</div></div><div class="right">${extra}<div class="lock">${I.clock} Locks in ${LOCK_DAYS} days</div></div></div>`; }
+function ring(p,size=76){ const r=(size-8)/2, c=2*Math.PI*r; return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${p} percent"><circle class="bg" cx="${size/2}" cy="${size/2}" r="${r}"/><circle class="fg" cx="${size/2}" cy="${size/2}" r="${r}" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c*(1-p/100)).toFixed(2)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" class="num">${p}%</text></svg>`; }
+function stack(list){ const show=list.slice().sort((a,b)=>b.verifiedAt-a.verifiedAt).slice(0,4); return `<div class="stack" aria-label="${list.length} teammates checked">${show.map(e=>`<span style="background:${colorOf(e.name)}">${initials(e.name)}</span>`).join("")}${list.length>4?`<span class="more">+${list.length-4}</span>`:""}</div>`; }
+function stepper(n){ return `<div class="stepper"><button class="back" id="bk" aria-label="Back">${I.back}</button><div class="bars">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div><span class="xs mute num">Step ${n} of 3</span></div>`; }
 function guard(){ return `<div class="guard">${I.lock}<span>We never ask about illnesses, medicines or claims. Colleagues only see team percentages, never your details. Used only for your company health plan.</span></div>`; }
+/* Date of birth as three typed boxes (GOV.UK / MoJ pattern: a known date is faster to type than to pick) */
+function dobField(id,val,bad){
+  const [y,m,d]=(val&&val!=="invalid"?val:"").split("-");
+  const box=(cls,ph,lab,v,max)=>`<div class="${cls}"><span>${lab}</span><input inputmode="numeric" pattern="[0-9]*" maxlength="${max}" placeholder="${ph}" aria-label="${lab}" value="${v||""}" class="${bad?"bad":""}" autocomplete="off"></div>`;
+  return `<div class="dob" id="${id}">${box("","DD","Day",d,2)}${box("","MM","Month",m,2)}${box("","YYYY","Year",y,4)}</div>`;
+}
+function readDob(id){
+  const [d,m,y]=$$("#"+id+" input").map(i=>i.value.trim());
+  if(!d&&!m&&!y) return "";
+  if(!(d&&m&&y.length===4)) return "invalid";
+  const dt=new Date(Date.UTC(+y,+m-1,+d));
+  if(dt.getUTCFullYear()!==+y||dt.getUTCMonth()!==+m-1||dt.getUTCDate()!==+d) return "invalid";
+  return `${y}-${pad(+m)}-${pad(+d)}`;
+}
+function wireDob(id,onDone){
+  const ins=$$("#"+id+" input");
+  ins.forEach((inp,k)=>{
+    inp.addEventListener("input",()=>{ inp.value=inp.value.replace(/\D/g,""); if(inp.value.length>=+inp.maxLength && ins[k+1]) ins[k+1].focus(); });
+    inp.addEventListener("keydown",ev=>{ if(ev.key==="Backspace"&&!inp.value&&ins[k-1]) ins[k-1].focus(); });
+    inp.addEventListener("blur",()=>setTimeout(()=>{ if(!ins.includes(document.activeElement)) onDone&&onDone(); },0));
+  });
+}
+const avatar = (name,size) => `<div class="av" style="background:${colorOf(name)}${size?`;width:${size}px;height:${size}px`:""}">${esc(initials(name))}</div>`;
 
 /* ---------- employee flow ---------- */
-function render(){ save(); fillWho(); window.scrollTo(0,0); (S.view==="hr"?hr:emp)(); }
+function render(){ save(); fillWho(); window.scrollTo(0,0); $("#app").className="wrap"+(S.view==="hr"?" wide":""); (S.view==="hr"?hr:emp)(); }
 function emp(){
   const e=me();
   if(e.status==="verified" && S.step!==9) return done(true);
@@ -214,11 +293,12 @@ function emp(){
 function hook(){
   const e=me(), ts=teamStats(e.team), issues=checks(e);
   $("#app").innerHTML=`${topbar()}
-    <h1>${esc(e.first)}, will the hospital recognise your family on ${RENEWAL}?</h1>
-    <p class="lead">Your cover renews soon. If a name or date of birth is wrong, cashless treatment can be refused at the desk. Checking takes about a minute.</p>
-    ${issues.length?`<div class="alert">${I.alert}<span><b>${issues.length} detail${issues.length>1?"s":""} in your record look${issues.length>1?"":"s"} wrong.</b> Fix ${issues.length>1?"them":"it"} before HR sends the file to the insurer.</span></div>`:""}
-    <div class="card"><div class="team">${ring(ts.p)}<div class="grow"><h2>${esc(e.team)}</h2><p class="sm mute num">${ts.v} of ${ts.n} teammates have checked</p>${ts.v?stack(ts.done):""}</div></div></div>
-    <div class="card"><p class="sect" style="margin:0 0 4px">What HR sent the insurer</p>
+    <h1>${esc(e.first)}, will the hospital recognise your family on ${RENEWAL.replace(" ","&nbsp;")}?</h1>
+    <p class="lead">Your cover renews soon. If a name or date of birth is wrong, cashless treatment can be refused at the hospital desk. Checking takes about a minute.</p>
+    ${issues.length?`<div class="alert">${I.alert}<span><b>${plural(issues.length,"detail")} in your record ${issues.length===1?"looks":"look"} wrong.</b> Fix ${issues.length===1?"it":"them"} before HR sends the file to the insurer.</span></div>`:""}
+    <div class="card hero"><div class="team">${ring(ts.p)}<div class="grow"><h2>${esc(e.team)}</h2><p class="sm num">${ts.v} of ${ts.n} teammates have checked</p>${ts.v?stack(ts.done):""}</div></div></div>
+    <p class="sect">What HR sent the insurer</p>
+    <div class="card" style="margin-top:0;padding:6px 18px">
       <div class="kv"><span>You</span><span>${esc(e.name)}</span></div>
       ${e.deps.map(d=>`<div class="kv"><span>${esc(d.rel)}</span><span>${esc(d.name)}</span></div>`).join("")||`<div class="kv"><span>Family</span><span class="mute">No one added</span></div>`}
     </div>${guard()}`;
@@ -228,63 +308,80 @@ function hook(){
 function stepYou(){
   const d=S.draft, iss=checks(d);
   $("#app").innerHTML=`${stepper(1)}<h1>About you</h1><p class="lead">This is exactly what HR sent. Change anything that isn't right.</p>
-    <label for="n">Full name, as on your ID</label><input id="n" class="${iss.some(x=>x.k==="name")?"bad":""}" value="${esc(d.name)}" autocomplete="name">${errHtml(iss,"name")}
-    <label for="d">Date of birth</label><input id="d" type="date" class="${iss.some(x=>x.k==="dob")?"bad":""}" value="${esc(d.dob)}">${errHtml(iss,"dob")}
-    <label>Gender</label><div class="seg" id="g">${[["F","Female"],["M","Male"],["X","Other"]].map(([v,l])=>`<button data-v="${v}" class="${d.gender===v?"on":""}">${l}</button>`).join("")}</div>
+    <label for="n">Full name, as on your ID</label><input id="n" class="${iss.some(x=>x.k==="name")?"bad":""}" value="${esc(d.name)}" autocomplete="name" autocapitalize="words" enterkeyhint="next"><div id="nerr">${errHtml(iss,"name")}</div>
+    <label>Date of birth</label>${dobField("d",d.dob,iss.some(x=>x.k==="dob"))}<div id="derr">${errHtml(iss,"dob")}</div>
+    <label>Gender</label><div class="seg" id="g" role="radiogroup">${[["F","Female"],["M","Male"],["X","Other"]].map(([v,l])=>`<button type="button" role="radio" aria-checked="${d.gender===v}" data-v="${v}" class="${d.gender===v?"on":""}">${l}</button>`).join("")}</div>
     ${guard()}`;
   dock(`<button class="btn p" id="nx">Continue</button>`);
-  const sync=()=>{ d.name=$("#n").value.trim(); d.dob=$("#d").value; };
-  $("#n").onchange=$("#d").onchange=()=>{ sync(); render(); };
-  document.querySelectorAll("#g button").forEach(b=>b.onclick=()=>{ sync(); d.gender=b.dataset.v; render(); });
-  $("#nx").onclick=()=>{ sync(); if(checks(d).some(x=>x.k==="name"||x.k==="dob")){ render(); return toast("Fix the highlighted field first"); } S.step=2; render(); };
+  const sync=()=>{ d.name=$("#n").value.replace(/\s+/g," ").trim(); d.dob=readDob("d"); };
+  const ok=t=>`<div class="okmark">✓ ${t}</div>`;
+  const refresh=(which)=>{ sync(); const is=checks(d);
+    const nb=is.some(x=>x.k==="name"), db=is.some(x=>x.k==="dob");
+    if(!which||which==="name"){ $("#n").classList.toggle("bad",nb); $("#nerr").innerHTML=nb?errHtml(is,"name"):ok("Looks right"); }
+    if(!which||which==="dob"){ $$("#d input").forEach(i=>i.classList.toggle("bad",db)); $("#derr").innerHTML=db?errHtml(is,"dob"):ok(`You'll be ${Math.floor(age(d.dob))} on 1 April`); }
+    return !(nb||db); };
+  $("#n").addEventListener("blur",()=>refresh("name"));
+  wireDob("d",()=>refresh("dob"));
+  $$("#g button").forEach(b=>b.onclick=()=>{ d.gender=b.dataset.v; $$("#g button").forEach(o=>{o.classList.toggle("on",o===b);o.setAttribute("aria-checked",o===b);}); });
+  $("#nx").onclick=()=>{ if(!refresh()) return toast("Fix the highlighted field first"); S.step=2; render(); };
   $("#bk").onclick=()=>{ S.step=0; render(); };
 }
 function stepFamily(){
   const d=S.draft, iss=checks(d);
   $("#app").innerHTML=`${stepper(2)}<h1>Your family</h1><p class="lead">Anyone not listed here is <b>not covered</b> from ${RENEWAL}.</p>
     ${d.deps.length?"":`<div class="alert am">${I.alert}<span>No one is added yet. Married, or have children? Adding them costs you nothing.</span></div>`}
-    <div class="card" style="padding:4px 18px">
-      ${d.deps.map((x,i)=>`<div class="row"><div class="av" style="background:${colorOf(x.name)}">${initials(x.name)}</div><div class="grow"><div style="font-weight:600">${esc(x.name||"New member")}</div><div class="xs mute">${esc(x.rel)} · ${fmt(x.dob)}</div>${errHtml(iss,"dep"+i)}</div><button class="link" data-ed="${i}">Edit</button></div>`).join("")}
+    <div class="card" style="padding:2px 18px">
+      ${d.deps.map((x,i)=>`<div class="row">${avatar(x.name)}<div class="grow"><div style="font-weight:600">${esc(x.name||"New member")}</div><div class="xs mute">${esc(x.rel)} · ${fmt(x.dob)}</div>${errHtml(iss,"dep"+i)}</div><button class="link" data-ed="${i}" aria-label="Edit ${esc(x.name)}">Edit</button></div>`).join("")}
       <div class="row"><button class="link" id="add" style="display:flex;gap:8px;align-items:center">${I.plus} Add spouse, child or parent</button></div>
     </div>
     ${errHtml(iss,"deps")}
     <div id="ed"></div>${guard()}`;
   dock(`<button class="btn p" id="nx">Continue</button>`);
   const editor=i=>{
-    const x=i===-1?{rel:"Child",name:"",dob:"",gender:"F"}:d.deps[i];
+    const x=i===-1?{rel:"Child",name:"",dob:"",gender:""}:d.deps[i];
+    let rel=x.rel, gen=x.gender||"";
     $("#ed").innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${i===-1?"Add a family member":"Edit "+esc(x.name)}</h2>${i>-1?`<button class="link" id="ex" style="color:var(--red)">Remove</button>`:""}</div>
-      <label>Relation</label><div class="seg" id="er">${["Spouse","Child","Parent"].map(r=>`<button data-v="${r}" class="${x.rel===r?"on":""}">${r}</button>`).join("")}</div>
-      <label for="en">Full name</label><input id="en" value="${esc(x.name)}">
-      <label for="edb">Date of birth</label><input id="edb" type="date" value="${esc(x.dob)}"></div>`;
-    dock(`<div style="display:flex;gap:8px"><button class="btn q" id="ec" style="flex:0 0 30%">Cancel</button><button class="btn b" id="es">Save</button></div>`);
+      <label>Relation</label><div class="seg" id="er">${["Spouse","Child","Parent"].map(r=>`<button type="button" data-v="${r}" class="${rel===r?"on":""}">${r}</button>`).join("")}</div>
+      <label for="en">Full name</label><input id="en" value="${esc(x.name)}" autocapitalize="words" placeholder="As on their ID card">
+      <label>Date of birth</label>${dobField("edb",x.dob,false)}
+      <label>Gender</label><div class="seg" id="eg">${[["F","Female"],["M","Male"],["X","Other"]].map(([v,l])=>`<button type="button" data-v="${v}" class="${gen===v?"on":""}">${l}</button>`).join("")}</div>
+      <div id="eerr"></div></div>`;
+    dock(`<div style="display:flex;gap:8px"><button class="btn q" id="ec" style="flex:0 0 32%">Cancel</button><button class="btn b" id="es">Save</button></div>`);
+    const pick=(sel,set)=>$$(sel+" button").forEach(b=>b.onclick=()=>{ set(b.dataset.v); $$(sel+" button").forEach(o=>o.classList.toggle("on",o===b)); });
+    pick("#er",v=>rel=v); pick("#eg",v=>gen=v); wireDob("edb");
     $("#ec").onclick=()=>render();
-    let rel=x.rel;
-    document.querySelectorAll("#er button").forEach(b=>b.onclick=()=>{ rel=b.dataset.v; document.querySelectorAll("#er button").forEach(o=>o.classList.toggle("on",o===b)); });
-    $("#es").onclick=()=>{ const y={rel,name:$("#en").value.trim(),dob:$("#edb").value,gender:x.gender}; if(!y.name||!y.dob) return toast("Add a name and date of birth"); if(i===-1) d.deps.push(y); else d.deps[i]=y; render(); };
-    if(i>-1) $("#ex").onclick=()=>{ d.deps.splice(i,1); render(); };
-    $("#ed").scrollIntoView({behavior:"smooth",block:"start"}); $("#en").focus();
+    $("#es").onclick=()=>{
+      const y={rel,name:$("#en").value.replace(/\s+/g," ").trim(),dob:readDob("edb"),gender:gen};
+      if(y.dob==="invalid"){ $("#eerr").innerHTML=`<div class="err">${I.alert}<span>That isn't a real date. Use DD / MM / YYYY.</span></div>`; return; }
+      const miss=[!y.name&&"name",!y.dob&&"date of birth",!y.gender&&"gender"].filter(Boolean);
+      if(miss.length){ $("#eerr").innerHTML=`<div class="err">${I.alert}<span>Add ${miss.join(", ")}.</span></div>`; return; }
+      if(i===-1) d.deps.push(y); else d.deps[i]=y; render();
+    };
+    if(i>-1) $("#ex").onclick=()=>{ d.deps.splice(i,1); render(); toast("Removed"); };
+    $("#ed").scrollIntoView({behavior:"smooth",block:"start"}); if(i===-1) $("#en").focus();
   };
-  document.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>editor(+b.dataset.ed));
+  $$("[data-ed]").forEach(b=>b.onclick=()=>editor(+b.dataset.ed));
   $("#add").onclick=()=>editor(-1);
-  $("#nx").onclick=()=>{ if(checks(d).length){ render(); return toast("Fix the highlighted member first"); } S.step=3; render(); };
+  $("#nx").onclick=()=>{ if(checks(d).length){ render(); return toast("Fix the highlighted family member first"); } S.step=3; render(); };
   $("#bk").onclick=()=>{ S.step=1; render(); };
 }
 function diff(e,d){
-  const c=[]; if(e.name!==d.name) c.push("name"); if(e.dob!==d.dob) c.push("date of birth"); if(e.gender!==d.gender) c.push("gender");
-  const k=x=>x.rel+"|"+x.name+"|"+x.dob, a=new Set(e.deps.map(k)), b=new Set(d.deps.map(k));
-  if(d.deps.some(x=>!a.has(k(x)))) c.push(d.deps.length>e.deps.length?"family member added":"family member corrected");
-  if(e.deps.some(x=>!b.has(k(x)))&&d.deps.length<e.deps.length) c.push("family member removed");
+  const c=[]; if(e.name!==d.name) c.push("Name"); if(e.dob!==d.dob) c.push("Date of birth"); if(e.gender!==d.gender) c.push("Gender");
+  const k=x=>x.rel+"|"+x.name+"|"+x.dob+"|"+x.gender, a=new Set(e.deps.map(k)), b=new Set(d.deps.map(k));
+  const added=d.deps.filter(x=>!a.has(k(x))).length, gone=e.deps.filter(x=>!b.has(k(x))).length;
+  if(d.deps.length>e.deps.length) c.push("Family member added"); else if(d.deps.length<e.deps.length) c.push("Family member removed"); else if(added||gone) c.push("Family member corrected");
   return c;
 }
 function stepConfirm(){
   const e=me(), d=S.draft, ch=diff(e,d);
-  $("#app").innerHTML=`${stepper(3)}<h1>Does this look right?</h1><p class="lead">This is what goes to the insurer.</p>
-    <div class="card" style="padding:4px 18px">
-      <div class="row"><div class="av" style="background:${colorOf(d.name)}">${initials(d.name)}</div><div class="grow"><div style="font-weight:600">${esc(d.name)}</div><div class="xs mute">You · ${fmt(d.dob)}</div></div></div>
-      ${d.deps.map(x=>`<div class="row"><div class="av" style="background:${colorOf(x.name)}">${initials(x.name)}</div><div class="grow"><div style="font-weight:600">${esc(x.name)}</div><div class="xs mute">${esc(x.rel)} · ${fmt(x.dob)}</div></div></div>`).join("")}
+  const g={F:"Female",M:"Male",X:"Other"};
+  $("#app").innerHTML=`${stepper(3)}<h1>Does this look right?</h1><p class="lead">This is exactly what goes to the insurer.</p>
+    <div class="card" style="padding:2px 18px">
+      <div class="row">${avatar(d.name)}<div class="grow"><div style="font-weight:600">${esc(d.name)}</div><div class="xs mute">You · ${fmt(d.dob)} · ${g[d.gender]||"—"}</div></div></div>
+      ${d.deps.map(x=>`<div class="row">${avatar(x.name)}<div class="grow"><div style="font-weight:600">${esc(x.name)}</div><div class="xs mute">${esc(x.rel)} · ${fmt(x.dob)} · ${g[x.gender]||"—"}</div></div></div>`).join("")}
     </div>
     <p class="sm mute" style="margin:12px 4px 0">${ch.length?`You changed: <b style="color:var(--ink)">${ch.join(", ")}</b>.`:"No changes. You're confirming HR's record is right."}</p>
-    <label class="check"><input type="checkbox" id="ok"><span>I'm sharing my family's names and dates of birth only so they're covered by the company health plan.</span></label>
+    <label class="check"><input type="checkbox" id="ok"><span>I'm sharing my family's names, genders and dates of birth only so they're covered by the company health plan.</span></label>
     ${guard()}`;
   dock(`<button class="btn b" id="sub" disabled>Confirm details</button>`);
   $("#ok").onchange=ev=>$("#sub").disabled=!ev.target.checked;
@@ -296,12 +393,12 @@ function done(already){
   const rank=ts.done.slice().sort((x,y)=>x.verifiedAt-y.verifiedAt).findIndex(x=>x.id===e.id)+1;
   const msg=encodeURIComponent(`${e.team} is at ${ts.p}% on CoverCheck. ${left} of us still need to check before HR sends the insurance file. It takes a minute, and a wrong name or birth date can stop cashless treatment at the hospital. Check yours: ${SHARE_URL}`);
   $("#app").innerHTML=`<div class="done-ic">${I.check}</div>
-    <div class="center"><h1 style="margin-top:16px">${already?"You're all set":"Your family is covered"}</h1>
-    <p class="lead">${already?"You've already checked.":"Your details go to the insurer exactly as you confirmed them."}</p></div>
-    <div class="stat"><div><b class="num">#${rank}</b><span class="xs mute">in ${esc(e.team)} to check</span></div><div><b class="num">${ts.p}%</b><span class="xs mute">team done · ${left} left</span></div></div>
+    <div class="center"><h1 style="margin-top:18px">${already?"You're all set":"Your family is covered"}</h1>
+    <p class="lead">${already?"You've already checked your details.":"Your details go to the insurer exactly as you confirmed them."}</p></div>
+    <div class="card hero"><div class="stats"><div><b class="num">#${rank}</b><span class="sm">in ${esc(e.team)} to check</span></div><div><b class="num">${ts.p}%</b><span class="sm">team done · ${left} to go</span></div></div></div>
     <p class="sect">Team leaderboard</p>
-    <div class="card" style="padding:4px 18px;margin-top:0">
-      ${b.map((t,i)=>`<div class="row ${t.t===e.team?"you":""}"><span class="rank num">${i+1}</span><div class="grow"><div style="display:flex;justify-content:space-between"><span style="font-weight:${t.t===e.team?600:500}">${esc(t.t)}${t.t===e.team?' <span class="tag ok">You</span>':""}</span><b class="num">${t.p}%</b></div><div class="minibar"><i style="width:${t.p}%"></i></div></div></div>`).join("")}
+    <div class="card" style="padding:2px 18px;margin-top:0">
+      ${b.map((t,i)=>`<div class="row ${t.t===e.team?"you":""}">${i===0?`<span class="medal">1</span>`:`<span class="rank num">${i+1}</span>`}<div class="grow"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:${t.t===e.team?600:500}">${esc(t.t)}${t.t===e.team?' <span class="tag ok">Your team</span>':""}</span><b class="num">${t.p}%</b></div><div class="minibar"><i style="width:${t.p}%"></i></div></div></div>`).join("")}
     </div>
     <p class="xs mute" style="margin:10px 4px 0">First team to 100% gets the shout-out at Friday's town hall.</p>
     ${guard()}`;
@@ -310,36 +407,49 @@ function done(already){
 
 /* ---------- HR view ---------- */
 function hr(){
-  const tot=S.emps.length, ver=S.emps.filter(e=>e.status==="verified"), p=Math.round(100*ver.length/tot);
+  const tot=S.emps.length, ver=S.emps.filter(e=>e.status==="verified"), p=Math.round(100*ver.length/tot), pend=tot-ver.length;
+  const fixedN=S.emps.filter(e=>e.changes&&e.changes.length).length;
   const types={}; S.emps.forEach(e=>(e.changes||[]).forEach(c=>types[c]=(types[c]||0)+1));
   const risky=S.emps.filter(e=>e.status!=="verified"&&checks(e).length);
+  const lives=S.emps.reduce((s,e)=>s+1+e.deps.length,0);
   $("#app").innerHTML=`${topbar()}
-    <h1>Enrolment check</h1><p class="lead">The file goes to the insurer in ${LOCK_DAYS} days.</p>
-    <div class="card"><div class="team">${ring(p,84)}<div class="grow"><h2 class="num">${ver.length} of ${tot} verified</h2><p class="sm mute num">${S.emps.filter(e=>e.changes&&e.changes.length).length} employees corrected something</p></div></div></div>
-    <p class="sect">Teams</p>
-    <div class="card" style="padding:4px 18px;margin-top:0">${board().map((t,i)=>`<div class="row"><span class="rank num">${i+1}</span><div class="grow"><div style="display:flex;justify-content:space-between"><span style="font-weight:500">${esc(t.t)}</span><span class="num"><span class="mute sm">${t.v}/${t.n}</span> <b>${t.p}%</b></span></div><div class="minibar"><i style="width:${t.p}%"></i></div></div></div>`).join("")}</div>
-    <p class="sect">Fixed by employees</p>
-    <div class="card" style="margin-top:0;padding:4px 18px">${Object.keys(types).length?Object.entries(types).map(([k,n])=>`<div class="kv"><span>${esc(k)}</span><b class="num">${n}</b></div>`).join(""):`<p class="sm mute" style="padding:12px 0">Nothing yet. Switch to an employee in the bar above and try it.</p>`}</div>
-    <p class="sect">Likely to be rejected · not yet checked (${risky.length})</p>
-    <div class="card" style="margin-top:0"><table><tr><th>Employee</th><th>Problem</th></tr>
-      ${risky.slice(0,10).map(e=>`<tr><td><b style="font-weight:600">${esc(e.name)}</b><div class="xs mute">${esc(e.team)}</div></td><td class="sm">${esc(checks(e)[0].m)}</td></tr>`).join("")}</table>
-      <button class="btn q" id="nudge" style="margin-top:8px;color:var(--brand);font-weight:600">Send reminder to ${tot-ver.length} pending</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <div><h1>Enrolment check</h1><p class="lead">The file goes to the insurer in ${LOCK_DAYS} days.</p></div>
+      <div class="head-actions" style="gap:8px"><button class="btn o sm" id="nudge2">${I.bell} Remind ${pend} pending</button><button class="btn p sm" id="csv2">${I.dl} Download clean file (CSV)</button></div>
+    </div>
+    <div class="hrgrid">
+      <div>
+        <div class="card hero"><div class="team">${ring(p,84)}<div class="grow"><h2 class="num">${ver.length} of ${tot} employees verified</h2><p class="sm num">${plural(fixedN,"employee")} corrected something</p></div></div></div>
+        <div class="kpis"><div class="kpi"><b class="num">${lives}</b><span>lives in file</span></div><div class="kpi"><b class="num" style="color:var(--red)">${risky.length}</b><span>likely rejections</span></div><div class="kpi"><b class="num">${pend}</b><span>not checked yet</span></div></div>
+        <p class="sect">Teams</p>
+        <div class="card" style="padding:2px 18px;margin-top:0">${board().map((t,i)=>`<div class="row">${i===0?`<span class="medal">1</span>`:`<span class="rank num">${i+1}</span>`}<div class="grow"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:500">${esc(t.t)}</span><span class="num"><span class="mute sm">${t.v}/${t.n}</span>&nbsp; <b>${t.p}%</b></span></div><div class="minibar"><i style="width:${t.p}%"></i></div></div></div>`).join("")}</div>
+        <p class="sect">Fixed by employees</p>
+        <div class="card" style="margin-top:0;padding:4px 18px">${Object.keys(types).length?Object.entries(types).map(([k,n])=>`<div class="kv"><span>${esc(k)}</span><b class="num">${n}</b></div>`).join(""):`<p class="sm mute" style="padding:12px 0">Nothing yet. Pick an employee in the bar at the top and try it.</p>`}</div>
+      </div>
+      <div>
+        <p class="sect">Likely to be rejected · not checked yet (${risky.length})</p>
+        <div class="card" style="margin-top:0;padding:2px 18px">
+          ${risky.length?risky.map(e=>`<div class="issue">${avatar(e.name,34)}<div class="grow"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-weight:600">${esc(e.name)}</b><span class="xs mute" style="white-space:nowrap">${esc(e.team)}</span></div><div class="sm" style="color:var(--red);margin-top:2px">${esc(checks(e)[0].h)}</div></div></div>`).join(""):`<p class="sm mute" style="padding:14px 0">No risky records left.</p>`}
+          <div style="padding:10px 0 14px"><button class="btn o sm" id="nudge" style="width:100%">${I.bell} Send WhatsApp reminder to ${pend} pending</button></div>
+        </div>
+      </div>
+    </div>
     ${guard()}`;
-  dock(`<button class="btn p" id="csv">${I.dl} Download clean file for Nova (CSV)</button>`);
-  $("#csv").onclick=exportCsv;
-  $("#nudge").onclick=()=>toast(`${tot-ver.length} WhatsApp reminders queued (demo)`);
+  dock(`<div class="hr-dock-mobile"><button class="btn p" id="csv">${I.dl} Download clean file for Nova (CSV)</button></div>`);
+  ["#csv","#csv2"].forEach(s=>$(s)&&($(s).onclick=exportCsv));
+  ["#nudge","#nudge2"].forEach(s=>$(s)&&($(s).onclick=()=>toast(`${plural(pend,"reminder")} queued on WhatsApp (demo)`)));
 }
 function exportCsv(){
   const rows=[["employee_id","member_name","relation","date_of_birth","gender","team","employee_verified","fields_changed_by_employee","verified_at","issues_if_not_verified"]];
   S.emps.forEach(e=>{
-    const iss=e.status==="verified"?"":checks(e).map(x=>x.m).join(" | ");
+    const iss=e.status==="verified"?"":checks(e).map(x=>x.h).join(" | ");
     const ver=e.status==="verified"?"yes":"no", at=e.verifiedAt?new Date(e.verifiedAt).toISOString():"", ch=(e.changes||[]).join("; ");
     rows.push([e.id,e.name,"Self",e.dob,e.gender,e.team,ver,ch,at,iss]);
     e.deps.forEach(d=>rows.push([e.id,d.name,d.rel,d.dob,d.gender||"",e.team,ver,ch,at,iss]));
   });
-  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="acme_enrolment_clean.csv"; a.click();
-  toast(`${rows.length-1} people exported`);
+  const csv="﻿"+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download="acme_enrolment_clean.csv"; a.click();
+  toast(`${plural(rows.length-1,"person","people")} exported`);
 }
 
 /* ---------- prototype controls ---------- */
@@ -349,7 +459,7 @@ function fillWho(){
 }
 $("#who").onchange=ev=>{ S.cur=ev.target.value; S.view="emp"; S.step=0; render(); };
 $("#hrBtn").onclick=()=>{ S.view=S.view==="hr"?"emp":"hr"; render(); };
-$("#reset").onclick=()=>{ try{localStorage.removeItem(KEY);}catch(e){} load(); render(); };
+$("#reset").onclick=()=>{ try{localStorage.removeItem(KEY);}catch(e){} load(); render(); toast("Demo reset"); };
 render();
 </script>
 </body>
